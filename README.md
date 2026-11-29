@@ -113,6 +113,19 @@ sistema_clinica_dental/
 
 El **Frontend** muestra el formulario de una cita. El **Backend** comprueba sus datos y la guarda. Ambas carpetas forman un solo sistema.
 
+## ¿Cómo se conecta todo?
+
+```mermaid
+flowchart LR
+    U["Usuario"] -->|"Usa las pantallas"| F["Frontend: pantallas y formularios"]
+    F -->|"Envía los datos"| B["Backend: Laravel"]
+    B -->|"Consulta y guarda"| D[("Base de datos: MySQL")]
+    D -->|"Entrega la información"| B
+    B -->|"Devuelve el resultado"| F
+```
+
+**Ejemplo:** eliges un horario en el frontend; el backend comprueba si está disponible y guarda la cita en MySQL. Después, la pantalla muestra el resultado.
+
 ## Después de instalar
 
 | Quiero… | Comando |
