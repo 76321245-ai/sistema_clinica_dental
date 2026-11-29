@@ -4,93 +4,31 @@
 
 # Clínica Dental
 
-### Pacientes, citas y pagos en un solo lugar
+**Pacientes, citas y pagos en un solo lugar.**
 
-Un sistema web para organizar la atención de una clínica odontológica.
-
-![Laravel 13](https://img.shields.io/badge/Laravel-13-EF4444?style=flat-square)
-![PHP 8.3](https://img.shields.io/badge/PHP-8.3-777BB4?style=flat-square)
-![MySQL 8](https://img.shields.io/badge/MySQL-8-00758F?style=flat-square)
+![Laravel](https://img.shields.io/badge/Laravel-13-EF4444?style=flat-square)
 ![Docker](https://img.shields.io/badge/Docker-incluido-2496ED?style=flat-square)
 
-[Ver demostración](https://clinica-dental-obd.duckdns.org) · [Instalar en mi PC](#instalar-en-tu-pc) · [Frontend y Backend](#frontend-y-backend) · [Instalar en un servidor](backend/docs/DESPLIEGUE.md)
+[Instalar](#instalar-en-tu-pc) · [Cuentas de prueba](#cuentas-de-prueba) · [Carpetas](#carpetas-del-proyecto) · [Servidor](backend/docs/DESPLIEGUE.md)
 
 </div>
 
 ---
 
-## ¿Qué puedes hacer?
+## ¿Para qué sirve?
 
-| Área | Para qué sirve |
-| --- | --- |
-| **Inicio** | Ver un resumen de la actividad y las próximas citas. |
-| **Pacientes y profesionales** | Registrar sus datos y mantenerlos actualizados. |
-| **Agenda** | Programar, reprogramar y cancelar citas. |
-| **Atención clínica** | Consultar historias, registrar diagnósticos y tratamientos. |
-| **Pagos y reportes** | Registrar cuotas, emitir comprobantes y consultar ingresos. |
-| **Usuarios** | Administrar las cuentas y sus permisos. |
+Este sistema ayuda a una clínica odontológica a organizar:
 
-La [demostración en Internet](https://clinica-dental-obd.duckdns.org) utiliza **datos ficticios**. Las credenciales se comparten de forma privada.
-
-## Frontend y Backend
-
-El sistema tiene dos partes que trabajan juntas:
-
-| Frontend | Backend |
-| --- | --- |
-| **Lo que ves y utilizas.** Pantallas, botones, formularios, colores e iconos. | **Lo que procesa la información.** Accesos, validaciones, citas, pagos y almacenamiento. |
-| Blade, HTML, CSS y JavaScript. | Laravel, PHP y MySQL. |
-
-### Carpetas reales del repositorio
-
-```text
-sistema_clinica_dental/
-├── frontend/                   Todo lo relacionado con la interfaz
-│   ├── public/                 CSS, JavaScript, imágenes y archivos públicos
-│   ├── resources/              Pantallas Blade y estilos de desarrollo
-│   ├── cypress/                Pruebas de uso desde el navegador
-│   ├── package.json            Herramientas de JavaScript
-│   └── vite.config.js          Configuración de recursos del navegador
-│
-├── backend/                    Funcionamiento y datos del sistema
-│   ├── app/                    Controladores, modelos, permisos y validaciones
-│   ├── bootstrap/              Arranque y conexión con el frontend
-│   ├── config/                 Configuración de Laravel
-│   ├── database/               Tablas y datos ficticios opcionales
-│   ├── routes/                 Páginas y operaciones disponibles
-│   ├── storage/                Archivos y registros de la instalación
-│   ├── tests/                  Pruebas del funcionamiento
-│   ├── docker/                 PHP, Nginx y HTTPS del servidor
-│   ├── docs/                   Guías del proyecto
-│   ├── artisan                 Comandos de Laravel
-│   └── composer.json           Dependencias de PHP
-│
-├── README.md                   Presentación e instrucciones generales
-├── docker-compose.yml          Inicio de ambos bloques en la PC
-├── compose.production.yaml     Inicio en un servidor con HTTPS
-├── .env.*.example              Plantillas sin claves privadas
-└── .gitignore y otros          Reglas compartidas de Git y herramientas
-```
-
-**Frontend y Backend son carpetas físicas.** Laravel genera las pantallas de `frontend/resources/views` y procesa los datos desde `backend/app`. Los archivos de la raíz coordinan todo el proyecto.
-
-**Ejemplo:** al guardar una cita, el Frontend muestra el formulario; el Backend comprueba los datos y el horario, guarda la cita y devuelve el resultado a la pantalla.
-
-## ¿Quién utiliza el sistema?
-
-| Rol | Función principal |
-| --- | --- |
-| **Administrador** | Gestiona la clínica y las cuentas de usuario. |
-| **Odontólogo** | Trabaja con pacientes, atención clínica, citas y operaciones permitidas. |
-| **Paciente** | Consulta su propia información dentro de los accesos habilitados. |
-
-Cada persona necesita una cuenta. Para vincular un usuario con un paciente u odontólogo, primero debe existir su registro en el sistema.
+- **Pacientes y profesionales:** datos y cuentas de acceso.
+- **Citas:** horarios, cambios y cancelaciones.
+- **Atención:** historias clínicas, diagnósticos y tratamientos.
+- **Pagos:** cuotas, comprobantes y reportes.
 
 ## Instalar en tu PC
 
-Necesitas **Git y Docker Desktop abierto**. Docker prepara PHP, MySQL y el servidor web.
+Necesitas **Git y Docker Desktop**. Abre Docker Desktop antes de empezar. Ejecuta los comandos desde la carpeta principal del proyecto.
 
-### 1. Descargar el proyecto
+### 1. Descargar
 
 ```bash
 git clone https://github.com/76321245-ai/sistema_clinica_dental.git
@@ -99,99 +37,103 @@ cd sistema_clinica_dental
 
 ### 2. Preparar la configuración
 
-En **PowerShell de Windows**:
+En **Windows PowerShell**:
 
 ```powershell
 Copy-Item .env.docker.example .env
 ```
 
-<details>
-<summary>¿Usas macOS o Linux?</summary>
+En **macOS o Linux**, usa `cp .env.docker.example .env`.
 
-```bash
-cp .env.docker.example .env
-```
+Abre `.env` con un editor y cambia `DB_PASSWORD` y `DB_ROOT_PASSWORD` por dos contraseñas distintas. Son las claves de la base de datos; para entrar a la pantalla del sistema usarás las cuentas de prueba de abajo.
 
-</details>
+Conserva `APP_ENV=local` y `APP_URL=http://127.0.0.1:8000`, que ya vienen en la plantilla.
 
-Abre `.env` y elige dos contraseñas distintas para `DB_PASSWORD` y `DB_ROOT_PASSWORD`. Este archivo contiene las claves de tu instalación: mantenlo privado.
-
-### 3. Construir y generar la clave
+### 3. Preparar el sistema
 
 ```bash
 docker compose build
 docker compose run --rm --no-deps app php artisan key:generate --show
 ```
 
-Copia el resultado completo, que comienza por `base64:`, y guárdalo en `APP_KEY` dentro de `.env`.
+Copia la clave que aparece, incluido `base64:`, y pégala después de `APP_KEY=` en `.env`. Guarda el archivo.
 
-### 4. Iniciar y crear tu cuenta
+### 4. Iniciar y cargar los ejemplos
 
 ```bash
 docker compose up -d
 docker compose logs -f app
 ```
 
-Espera a que termine el arranque y sal del registro con **Ctrl+C**. Después, crea la primera cuenta administradora:
+Espera a ver **ready to handle connections**. Pulsa **Ctrl+C** para salir del registro; el sistema seguirá encendido. Después, crea las cuentas y los datos ficticios:
 
 ```bash
-docker compose exec app php artisan clinica:crear-admin
+docker compose exec app php artisan db:seed --class=LocalDemoSeeder
 ```
 
-El comando pide nombre, correo y una contraseña de al menos 12 caracteres.
+Este paso carga pacientes, profesionales, citas y otros ejemplos para que puedas probar las pantallas.
 
-### 5. Abrir el sistema
+### 5. Entrar
 
-**[http://127.0.0.1:8000/login](http://127.0.0.1:8000/login)**
+Abre **[http://127.0.0.1:8000/login](http://127.0.0.1:8000/login)** y usa una de estas cuentas.
 
-Entra con la cuenta que acabas de crear. La instalación comienza vacía: registra profesionales y pacientes antes de crear citas.
+## Cuentas de prueba
 
-> **Primer inicio:** Docker descarga e instala varios componentes. Puede tardar más que los siguientes arranques.
+Estas cuentas se crean en **tu instalación local** al ejecutar el comando del paso 4.
 
-## Comandos del día a día
+| Perfil | Correo | Contraseña | Qué puedes probar |
+| --- | --- | --- | --- |
+| **Administrador** | `admin@clinica.test` | `DemoAdmin2026!` | Todos los módulos y la gestión de usuarios. |
+| **Odontólogo** | `odontologo@clinica.test` | `DemoOdonto2026!` | Atención, citas y operaciones permitidas. |
+| **Paciente** | `paciente@clinica.test` | `DemoPaciente2026!` | Sus propias citas, pagos e información habilitada. |
+
+**Para empezar, entra como administrador.** Copia el correo y la contraseña tal como aparecen. Respeta las mayúsculas de la contraseña.
+
+Los ejemplos son ficticios. Si esas cuentas ya existían, se conserva su contraseña anterior. La carga de estas contraseñas públicas está limitada al entorno local.
+
+La [demostración de Oracle](https://clinica-dental-obd.duckdns.org) tiene accesos privados que se comparten por separado.
+
+## Carpetas del proyecto
+
+```text
+sistema_clinica_dental/
+├── frontend/                 Lo que ves y utilizas
+│   ├── resources/views/     Pantallas y formularios
+│   ├── public/              Estilos, JavaScript, imágenes e iconos
+│   └── cypress/             Pruebas desde el navegador
+├── backend/                  Lo que hace funcionar el sistema
+│   ├── app/                 Reglas, permisos y operaciones
+│   ├── database/            Tablas y datos de ejemplo
+│   ├── routes/              Páginas y operaciones disponibles
+│   ├── tests/               Pruebas del funcionamiento
+│   ├── docker/              Configuración del servidor
+│   └── docs/                Guías para continuar
+└── Archivos compartidos      README, Git, Docker y plantillas de configuración
+```
+
+El **Frontend** muestra el formulario de una cita. El **Backend** comprueba sus datos y la guarda. Ambas carpetas forman un solo sistema.
+
+## Después de instalar
 
 | Quiero… | Comando |
 | --- | --- |
-| Iniciar el sistema | `docker compose up -d` |
-| Ver si está funcionando | `docker compose ps` |
-| Consultar errores | `docker compose logs --tail 50 app` |
+| Encender el sistema | `docker compose up -d` |
 | Detenerlo | `docker compose stop` |
-| Aplicar cambios del código | `git pull` y después `docker compose up -d --build` |
+| Ver su estado | `docker compose ps` |
+| Ver errores | `docker compose logs --tail 50 app` |
+| Descargar cambios | `git pull` y luego `docker compose up -d --build` |
 
-Los datos se conservan en los volúmenes de Docker. **`docker compose down -v` borra esos datos.**
+Los datos se conservan al detener el sistema. **`docker compose down -v` borra la base de esta instalación.**
 
-## Usarlo en un servidor
+## Si algo no funciona
 
-La configuración para Internet añade **HTTPS**, un dominio y límites de memoria y registros. La instalación local y la del servidor tienen sus propios archivos de configuración.
+- **No abre:** comprueba que Docker Desktop esté abierto y revisa `docker compose ps`.
+- **No puedes entrar:** confirma que ejecutaste el paso 4 y copiaste bien las credenciales.
+- **No se crean las cuentas de prueba:** revisa `APP_ENV=local` y la dirección local en `.env`; después ejecuta `docker compose up -d --force-recreate app` y repite la carga de ejemplos.
+- **No llegan correos:** la recuperación está en modo de prueba y registra el enlace localmente. El envío real requiere configurar un servicio de correo.
 
-**[Seguir la guía de despliegue →](backend/docs/DESPLIEGUE.md)**
+## Más información
 
-El correo de recuperación está en modo de prueba: el enlace se registra localmente. Para enviar mensajes reales se debe configurar un servicio de correo de forma privada.
+[Frontend](frontend/README.md) · [Backend](backend/README.md) · [Instalar en un servidor](backend/docs/DESPLIEGUE.md) · [Ayuda técnica](backend/docs/REFERENCIA_TECNICA.md)
 
-## Guías para continuar
-
-| Guía | Qué encontrarás |
-| --- | --- |
-| [Despliegue](backend/docs/DESPLIEGUE.md) | Dominio, HTTPS y demostración en un servidor. |
-| [Referencia técnica](backend/docs/REFERENCIA_TECNICA.md) | API, copias de seguridad, problemas frecuentes y pruebas. |
-| [Validación de la publicación](backend/docs/VALIDACION_PUBLICACION.md) | Comprobaciones realizadas antes de subir el código. |
-
-<details>
-<summary><strong>Si el sistema no abre</strong></summary>
-
-1. Comprueba que Docker Desktop esté abierto.
-2. Ejecuta `docker compose ps` y consulta los registros de `app` y `db`.
-3. Revisa las contraseñas y la clave `APP_KEY` en `.env`.
-4. Si el puerto 8000 está ocupado, cambia `APP_PORT` y `APP_URL` antes de iniciar.
-
-Más ayuda en la [referencia técnica](backend/docs/REFERENCIA_TECNICA.md#solución-de-problemas).
-
-</details>
-
----
-
-<div align="center">
-
-**Clínica Dental** · Organización de la atención odontológica
-
-</div>
+Las claves de `.env`, los accesos del servidor y las copias de la base se guardan de forma privada.

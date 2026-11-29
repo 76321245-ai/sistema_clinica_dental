@@ -8,9 +8,14 @@ use App\Models\{Paciente, Odontologo, Cita, Tratamiento, Pago, HistorialClinico,
 
 class DeploymentDemoSeeder extends Seeder
 {
+    protected function passwords(): array
+    {
+        return json_decode(file_get_contents('/run/secrets/demo_credentials'), true, 512, JSON_THROW_ON_ERROR);
+    }
+
     public function run(): void
     {
-        $passwords = json_decode(file_get_contents('/run/secrets/demo_credentials'), true, 512, JSON_THROW_ON_ERROR);
+        $passwords = $this->passwords();
         DB::transaction(function () use ($passwords) {
             foreach ([1,2] as $i) {
                 Odontologo::firstOrCreate(['idodontologo'=>sprintf('O%03d',$i)], [

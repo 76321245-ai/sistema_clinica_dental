@@ -36,3 +36,9 @@ Se ajustaron el arranque de Laravel, la ubicación de las vistas y archivos púb
 - Descarga de CSS, JavaScript, logo e iconos desde las nuevas rutas.
 - Generación de un comprobante PDF desde las vistas del frontend.
 - Revisión de enlaces de las guías y exclusión de dependencias instaladas, archivos privados y recursos generados del commit.
+
+## Cuentas de prueba para la instalación local
+
+Se añadió una carga opcional de ejemplos mediante `LocalDemoSeeder` y se simplificó el README con sus tres cuentas públicas de prueba. La plantilla de Docker local usa `APP_ENV=local`; la de producción conserva su configuración independiente y sus claves privadas.
+
+Se comprobó la creación de los ejemplos en una base nueva y el inicio de sesión de los tres perfiles con las contraseñas documentadas. Las cinco pruebas de estructura y protección de la carga local pasaron con quince comprobaciones. Se verificó que la carga pública se rechace tanto en producción como para un dominio de Internet. No se cambiaron los accesos de Oracle.
