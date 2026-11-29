@@ -2,14 +2,14 @@
 set -e
 
 # Ensure Laravel storage directories exist with write permissions
-mkdir -p /var/www/html/storage/framework/cache/data \
-         /var/www/html/storage/framework/sessions \
-         /var/www/html/storage/framework/views \
-         /var/www/html/storage/logs \
-         /var/www/html/bootstrap/cache
+mkdir -p /var/www/html/backend/storage/framework/cache/data \
+         /var/www/html/backend/storage/framework/sessions \
+         /var/www/html/backend/storage/framework/views \
+         /var/www/html/backend/storage/logs \
+         /var/www/html/backend/bootstrap/cache
 
-chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
-chmod -R ug+rwX /var/www/html/storage /var/www/html/bootstrap/cache
+chown -R www-data:www-data /var/www/html/backend/storage /var/www/html/backend/bootstrap/cache
+chmod -R ug+rwX /var/www/html/backend/storage /var/www/html/backend/bootstrap/cache
 
 # If vendor does not exist, run composer install
 # Cache application metadata once per container start, on the Linux filesystem.

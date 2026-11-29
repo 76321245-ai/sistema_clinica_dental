@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/img/logo-clinica.svg" alt="Logo de Clínica Dental" width="88" />
+<img src="frontend/public/img/logo-clinica.svg" alt="Logo de Clínica Dental" width="88" />
 
 # Clínica Dental
 
@@ -13,7 +13,7 @@ Un sistema web para organizar la atención de una clínica odontológica.
 ![MySQL 8](https://img.shields.io/badge/MySQL-8-00758F?style=flat-square)
 ![Docker](https://img.shields.io/badge/Docker-incluido-2496ED?style=flat-square)
 
-[Ver demostración](https://clinica-dental-obd.duckdns.org) · [Instalar en mi PC](#instalar-en-tu-pc) · [Frontend y Backend](#frontend-y-backend) · [Instalar en un servidor](docs/DESPLIEGUE.md)
+[Ver demostración](https://clinica-dental-obd.duckdns.org) · [Instalar en mi PC](#instalar-en-tu-pc) · [Frontend y Backend](#frontend-y-backend) · [Instalar en un servidor](backend/docs/DESPLIEGUE.md)
 
 </div>
 
@@ -41,54 +41,38 @@ El sistema tiene dos partes que trabajan juntas:
 | **Lo que ves y utilizas.** Pantallas, botones, formularios, colores e iconos. | **Lo que procesa la información.** Accesos, validaciones, citas, pagos y almacenamiento. |
 | Blade, HTML, CSS y JavaScript. | Laravel, PHP y MySQL. |
 
-### Frontend · interfaz del sistema
+### Carpetas reales del repositorio
 
 ```text
-resources/
-├── views/                 Pantallas de cada módulo
-│   ├── auth/              Inicio de sesión y recuperación
-│   ├── layouts/           Menú y diseño compartido
-│   ├── pacientes/         Gestión de pacientes
-│   ├── citas/             Agenda de citas
-│   ├── historial/         Información clínica
-│   └── ...                Tratamientos, pagos y otros módulos
-├── css/                   Estilos de desarrollo
-└── js/                    Código de desarrollo
-
-public/
-├── css/                   Estilos que carga el navegador
-├── js/                    Acciones de los formularios y tablas
-├── img/                   Logo e imágenes
-└── vendor/                Iconos y archivos de otras bibliotecas
-
-cypress/e2e/               Pruebas de uso desde el navegador
+sistema_clinica_dental/
+├── frontend/                   Todo lo relacionado con la interfaz
+│   ├── public/                 CSS, JavaScript, imágenes y archivos públicos
+│   ├── resources/              Pantallas Blade y estilos de desarrollo
+│   ├── cypress/                Pruebas de uso desde el navegador
+│   ├── package.json            Herramientas de JavaScript
+│   └── vite.config.js          Configuración de recursos del navegador
+│
+├── backend/                    Funcionamiento y datos del sistema
+│   ├── app/                    Controladores, modelos, permisos y validaciones
+│   ├── bootstrap/              Arranque y conexión con el frontend
+│   ├── config/                 Configuración de Laravel
+│   ├── database/               Tablas y datos ficticios opcionales
+│   ├── routes/                 Páginas y operaciones disponibles
+│   ├── storage/                Archivos y registros de la instalación
+│   ├── tests/                  Pruebas del funcionamiento
+│   ├── docker/                 PHP, Nginx y HTTPS del servidor
+│   ├── docs/                   Guías del proyecto
+│   ├── artisan                 Comandos de Laravel
+│   └── composer.json           Dependencias de PHP
+│
+├── README.md                   Presentación e instrucciones generales
+├── docker-compose.yml          Inicio de ambos bloques en la PC
+├── compose.production.yaml     Inicio en un servidor con HTTPS
+├── .env.*.example              Plantillas sin claves privadas
+└── .gitignore y otros          Reglas compartidas de Git y herramientas
 ```
 
-### Backend · funcionamiento y datos
-
-```text
-app/
-├── Http/Controllers/      Procesa las solicitudes de cada módulo
-├── Http/Middleware/       Comprueba quién puede entrar
-├── Models/                Trabaja con los registros de la base
-├── Rules/                 Reglas para validar los datos
-├── Providers/             Configuración de servicios
-└── Support/               Ayudas compartidas, como búsquedas
-
-routes/                    Define las páginas y operaciones disponibles
-database/
-├── migrations/            Crea y actualiza las tablas
-├── seeders/               Carga opcional de datos de demostración
-└── factories/             Genera datos para pruebas
-
-bootstrap/                 Prepara el arranque de Laravel
-config/                    Configuración del sistema
-storage/                   Archivos y registros de la instalación
-tests/                     Pruebas del funcionamiento y las validaciones
-docker/                    Configuración para ejecutar y publicar el sistema
-```
-
-Las carpetas se agrupan aquí por su función. En el repositorio conservan las rutas que utiliza Laravel. Los archivos `Dockerfile`, `docker-compose.yml` y `compose.production.yaml` están en la raíz; las guías se encuentran en [`docs/`](docs/).
+**Frontend y Backend son carpetas físicas.** Laravel genera las pantallas de `frontend/resources/views` y procesa los datos desde `backend/app`. Los archivos de la raíz coordinan todo el proyecto.
 
 **Ejemplo:** al guardar una cita, el Frontend muestra el formulario; el Backend comprueba los datos y el horario, guarda la cita y devuelve el resultado a la pantalla.
 
@@ -180,7 +164,7 @@ Los datos se conservan en los volúmenes de Docker. **`docker compose down -v` b
 
 La configuración para Internet añade **HTTPS**, un dominio y límites de memoria y registros. La instalación local y la del servidor tienen sus propios archivos de configuración.
 
-**[Seguir la guía de despliegue →](docs/DESPLIEGUE.md)**
+**[Seguir la guía de despliegue →](backend/docs/DESPLIEGUE.md)**
 
 El correo de recuperación está en modo de prueba: el enlace se registra localmente. Para enviar mensajes reales se debe configurar un servicio de correo de forma privada.
 
@@ -188,9 +172,9 @@ El correo de recuperación está en modo de prueba: el enlace se registra localm
 
 | Guía | Qué encontrarás |
 | --- | --- |
-| [Despliegue](docs/DESPLIEGUE.md) | Dominio, HTTPS y demostración en un servidor. |
-| [Referencia técnica](docs/REFERENCIA_TECNICA.md) | API, copias de seguridad, problemas frecuentes y pruebas. |
-| [Validación de la publicación](docs/VALIDACION_PUBLICACION.md) | Comprobaciones realizadas antes de subir el código. |
+| [Despliegue](backend/docs/DESPLIEGUE.md) | Dominio, HTTPS y demostración en un servidor. |
+| [Referencia técnica](backend/docs/REFERENCIA_TECNICA.md) | API, copias de seguridad, problemas frecuentes y pruebas. |
+| [Validación de la publicación](backend/docs/VALIDACION_PUBLICACION.md) | Comprobaciones realizadas antes de subir el código. |
 
 <details>
 <summary><strong>Si el sistema no abre</strong></summary>
@@ -200,7 +184,7 @@ El correo de recuperación está en modo de prueba: el enlace se registra localm
 3. Revisa las contraseñas y la clave `APP_KEY` en `.env`.
 4. Si el puerto 8000 está ocupado, cambia `APP_PORT` y `APP_URL` antes de iniciar.
 
-Más ayuda en la [referencia técnica](docs/REFERENCIA_TECNICA.md#solución-de-problemas).
+Más ayuda en la [referencia técnica](backend/docs/REFERENCIA_TECNICA.md#solución-de-problemas).
 
 </details>
 

@@ -20,3 +20,19 @@ Estas comprobaciones no constituyen una nueva ejecución de toda la suite histó
 ## Archivos que quedan fuera
 
 No se publican archivos `.env` privados, contraseñas de demostración, claves SSH, volcados SQL, copias de seguridad, capturas personales, informes de Jira ni documentos de exposición. Los archivos `.env.*.example` contienen únicamente plantillas.
+
+## Reorganización física en Frontend y Backend
+
+El 29 de noviembre de 2026 se trasladaron las pantallas y recursos a `frontend/`, y Laravel, sus pruebas, las guías y la configuración del servidor a `backend/`. La raíz conserva únicamente esas dos carpetas y los archivos compartidos de Git, Docker y configuración.
+
+Se ajustaron el arranque de Laravel, la ubicación de las vistas y archivos públicos, los comprobantes PDF, Docker, Nginx y los comandos de desarrollo. Las comprobaciones de esta reorganización fueron:
+
+- Construcción de las imágenes para uso local y producción.
+- Instalación de las dependencias del frontend desde su archivo de versiones y compilación con Vite.
+- Tres pruebas de estructura aprobadas, con once comprobaciones: rutas, vistas y servicio de PDF.
+- Inicio de los servicios con una base nueva y carga de ejemplos ficticios.
+- Inicio de sesión y navegación de los tres roles.
+- Consultas de citas, pagos y pacientes a la API usando sesión, según los permisos de cada rol.
+- Descarga de CSS, JavaScript, logo e iconos desde las nuevas rutas.
+- Generación de un comprobante PDF desde las vistas del frontend.
+- Revisión de enlaces de las guías y exclusión de dependencias instaladas, archivos privados y recursos generados del commit.

@@ -1,6 +1,8 @@
 # Instalar la demostración en un servidor
 
-La configuración de producción reproduce la instalación de demostración: Laravel, MySQL 8.4, Nginx y Caddy para HTTPS. No incluye claves ni datos de la instancia existente. Para una PC, sigue la instalación local del README.
+La configuración de producción reproduce la instalación de demostración: Laravel, MySQL 8.4, Nginx y Caddy para HTTPS. No incluye claves ni datos de la instancia existente. Para una PC, sigue la instalación local del [README](../../README.md).
+
+Ejecuta los comandos de esta guía desde la raíz del repositorio, donde están los archivos de Docker Compose.
 
 ## Antes de comenzar
 

@@ -6,7 +6,8 @@
         "build": "vite build",
         "dev": "vite",
         "cy:run": "cypress run",
-        "cy:open": "cypress open"
+        "cy:open": "cypress open",
+        "dev:full": "concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php ../backend/artisan serve\" \"php ../backend/artisan queue:listen --tries=1 --timeout=0\" \"php ../backend/artisan pail --timeout=0\" \"vite\" --names=server,queue,logs,vite --kill-others"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",

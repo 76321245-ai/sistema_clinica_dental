@@ -1,6 +1,6 @@
 # Referencia técnica
 
-Detalles para quienes desarrollan o mantienen el sistema. Para comenzar, consulta el [README](../README.md).
+Detalles para quienes desarrollan o mantienen el sistema. Para comenzar, consulta el [README](../../README.md).
 
 ## API
 
@@ -55,7 +55,7 @@ Guarda el respaldo fuera del repositorio y con acceso restringido: puede contene
 
 ## Pruebas
 
-Las pruebas de `tests/Feature` utilizan la base independiente `clinica_testing`. Algunas necesitan registros iniciales y cuentas de los tres roles. No deben ejecutarse contra la base utilizada por la clínica.
+Las pruebas de `backend/tests/Feature` utilizan la base independiente `clinica_testing`. Algunas necesitan registros iniciales y cuentas de los tres roles. No deben ejecutarse contra la base utilizada por la clínica.
 
 La entrega anterior registró 72 pruebas con 893 comprobaciones y otras 5 pruebas de aceptación con 78 comprobaciones. Son resultados históricos del entorno de revisión. Las comprobaciones previas a esta publicación están explicadas en [Validación de la publicación](VALIDACION_PUBLICACION.md).
 
