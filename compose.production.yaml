@@ -1,0 +1,91 @@
+name: clinica
+x-logging: &bounded-logging
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+services:
+  app:
+    logging: *bounded-logging
+    image: clinica-dental:production
+    build:
+      context: .
+      dockerfile: docker/production/Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_ROOT_PASSWORD: ""
+    volumes:
+      - app_storage:/var/www/html/storage
+    mem_limit: 256m
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [clinica]
+  web:
+    logging: *bounded-logging
+    image: nginx:alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:8000:80"]
+    volumes:
+      - ./public:/var/www/html/public:ro,z
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro,Z
+    mem_limit: 48m
+    depends_on: [app]
+    networks: [clinica]
+  db:
+    logging: *bounded-logging
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: clinica
+      MYSQL_USER: clinica
+      MYSQL_PASSWORD: ${DB_PASSWORD:?}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?}
+    command: ["--innodb-buffer-pool-size=64M", "--performance-schema=OFF", "--max-connections=20", "--table-open-cache=128", "--innodb-log-buffer-size=8M", "--innodb-redo-log-capacity=64M", "--mysqlx=OFF"]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
+    volumes: ["db_data:/var/lib/mysql"]
+    networks: [clinica]
+  proxy:
+    logging: *bounded-logging
+    image: caddy:2-alpine
+    environment:
+      CLINICA_DOMAIN: ${CLINICA_DOMAIN:?Configura CLINICA_DOMAIN}
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes: ["./docker/production/Caddyfile:/etc/caddy/Caddyfile:ro,Z", "caddy_data:/data", "caddy_config:/config"]
+    mem_limit: 96m
+    depends_on: [web]
+    networks:
+      clinica:
+        ipv4_address: 172.30.0.2
+  seed:
+    image: clinica-dental:production
+    profiles: [setup]
+    env_file: .env
+    environment:
+      DB_ROOT_PASSWORD: ""
+    command: ["php", "artisan", "db:seed", "--class=DeploymentDemoSeeder", "--force"]
+    secrets: [demo_credentials]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [clinica]
+networks:
+  clinica:
+    ipam:
+      config: [{subnet: 172.30.0.0/24, ip_range: 172.30.0.128/25}]
+volumes:
+  app_storage:
+  db_data:
+  caddy_data:
+  caddy_config:
+secrets:
+  demo_credentials:
+    file: ./demo-credentials.private.json

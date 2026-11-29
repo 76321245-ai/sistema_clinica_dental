@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220" fill="none">
+  <defs>
+    <!-- Soft Background Cloud Gradients -->
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.3" />
+    </linearGradient>
+
+    <!-- 3D Tooth Gradient -->
+    <radialGradient id="toothBody" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="70%" stop-color="#f0f9ff" />
+      <stop offset="100%" stop-color="#d0e8fc" />
+    </radialGradient>
+
+    <linearGradient id="mirrorStick" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8" />
+      <stop offset="50%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#64748b" />
+    </linearGradient>
+
+    <radialGradient id="mirrorGlass" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#e0f2fe" />
+      <stop offset="60%" stop-color="#bae6fd" />
+      <stop offset="100%" stop-color="#7dd3fc" />
+    </radialGradient>
+
+    <!-- Drop Shadow Filter -->
+    <filter id="softShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0284c7" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Dental Splashes & Clouds -->
+  <path d="M220 50 C240 30, 270 40, 280 60 C290 80, 270 100, 250 90 Z" fill="#93c5fd" opacity="0.35" />
+  <circle cx="280" cy="110" r="10" fill="#60a5fa" opacity="0.25" />
+  <circle cx="265" cy="135" r="5" fill="#38bdf8" opacity="0.4" />
+
+  <!-- Background Clouds -->
+  <path d="M40 170 C40 145, 65 140, 80 150 C95 135, 130 140, 140 160 C155 155, 175 165, 175 180 C175 195, 40 195, 40 170 Z" fill="url(#cloudGrad)" />
+  <path d="M180 160 C190 140, 225 135, 245 150 C260 145, 280 160, 275 180 C270 195, 180 195, 180 160 Z" fill="url(#cloudGrad)" />
+
+  <!-- Dental Mirror Tool in Background/Hand -->
+  <g transform="rotate(25 240 110)">
+    <!-- Mirror Handle -->
+    <rect x="235" y="40" width="8" height="150" rx="4" fill="url(#mirrorStick)" />
+    <!-- Mirror Head Joint -->
+    <circle cx="239" cy="40" r="7" fill="#64748b" />
+    <!-- Mirror Head Rim -->
+    <ellipse cx="239" cy="18" rx="20" ry="20" fill="url(#mirrorStick)" filter="url(#softShadow)" />
+    <!-- Mirror Head Glass -->
+    <ellipse cx="239" cy="18" rx="15" ry="15" fill="url(#mirrorGlass)" />
+    <!-- Reflection -->
+    <path d="M232 10 Q242 12 245 22" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8" />
+  </g>
+
+  <!-- Mascot Body (Tooth) -->
+  <g filter="url(#softShadow)">
+    <path d="M160 35
+             C125 35, 105 50, 100 80
+             C94 110, 105 145, 118 175
+             C124 188, 135 188, 138 172
+             C144 150, 148 135, 160 135
+             C172 135, 176 150, 182 172
+             C185 188, 196 188, 202 175
+             C215 145, 226 110, 220 80
+             C215 50, 195 35, 160 35 Z"
+          fill="url(#toothBody)" />
+  </g>
+
+  <!-- Left Arm / Hand (Thumbs Up) -->
+  <g>
+    <!-- Arm -->
+    <path d="M102 95 C88 95, 75 105, 80 120 C85 130, 100 125, 108 118" fill="url(#toothBody)" />
+    <!-- Thumb Up Fist -->
+    <ellipse cx="78" cy="110" rx="9" ry="11" fill="url(#toothBody)" filter="url(#softShadow)" />
+    <!-- Thumb -->
+    <rect x="74" y="94" width="7" height="14" rx="3.5" fill="url(#toothBody)" />
+  </g>
+
+  <!-- Happy Face Details -->
+  <!-- Cute Eyes (Curved happy winking or shining eyes) -->
+  <ellipse cx="140" cy="85" rx="5.5" ry="7" fill="#1e293b" />
+  <circle cx="142" cy="83" r="2.5" fill="#ffffff" />
+  <ellipse cx="180" cy="85" rx="5.5" ry="7" fill="#1e293b" />
+  <circle cx="182" cy="83" r="2.5" fill="#ffffff" />
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="128" cy="97" rx="8" ry="5" fill="#fda4af" opacity="0.65" />
+  <ellipse cx="192" cy="97" rx="8" ry="5" fill="#fda4af" opacity="0.65" />
+
+  <!-- Big Happy Smile -->
+  <path d="M148 95 Q160 112 172 95" stroke="#1e293b" stroke-width="3" stroke-linecap="round" fill="none" />
+  <!-- Cute Tongue -->
+  <path d="M154 102 Q160 108 166 102 Z" fill="#fb7185" />
+
+  <!-- Tooth Highlights (Shine) -->
+  <path d="M125 50 Q150 42 160 42" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.9" />
+  <ellipse cx="120" cy="65" rx="4" ry="12" transform="rotate(-15 120 65)" fill="#ffffff" opacity="0.6" />
+</svg>

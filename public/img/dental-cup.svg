@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="80" height="80" fill="none">
+  <!-- Toothbrush 1 (Blue) -->
+  <g transform="rotate(-15 45 40)">
+    <rect x="42" y="5" width="6" height="50" rx="3" fill="#38bdf8" />
+    <!-- Bristles -->
+    <rect x="40" y="2" width="10" height="12" rx="2" fill="#ffffff" stroke="#e0f2fe" stroke-width="1" />
+    <path d="M40 6 h10 M40 9 h10" stroke="#bae6fd" stroke-width="1" />
+  </g>
+  <!-- Toothbrush 2 (Cyan/Navy) -->
+  <g transform="rotate(15 55 40)">
+    <rect x="52" y="8" width="6" height="50" rx="3" fill="#0284c7" />
+    <!-- Bristles -->
+    <rect x="50" y="5" width="10" height="12" rx="2" fill="#ffffff" stroke="#e0f2fe" stroke-width="1" />
+    <path d="M50 9 h10 M50 12 h10" stroke="#7dd3fc" stroke-width="1" />
+  </g>
+  <!-- Toothpaste Tube -->
+  <g transform="rotate(30 65 45)">
+    <path d="M60 20 L68 20 L70 45 L58 45 Z" fill="#93c5fd" />
+    <rect x="62" y="15" width="4" height="6" rx="1" fill="#ffffff" />
+  </g>
+  <!-- Cup / Glass -->
+  <defs>
+    <linearGradient id="cupGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+  </defs>
+  <path d="M35 45 L65 45 L60 85 C60 88 58 90 55 90 L45 90 C42 90 40 88 40 85 Z" fill="url(#cupGrad)" opacity="0.9" />
+  <!-- Cup Highlight -->
+  <path d="M42 50 L40 82" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.6" />
+</svg>

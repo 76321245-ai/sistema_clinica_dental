@@ -1,0 +1,11 @@
+<?php
+namespace Database\Seeders;
+use Illuminate\Database\Seeder;
+class DatabaseSeeder extends Seeder
+{
+    public function run(): void
+    {
+        // Create the first administrator with artisan clinica:crear-admin.
+        // Demo accounts require explicitly supplying private credentials.
+    }
+}
